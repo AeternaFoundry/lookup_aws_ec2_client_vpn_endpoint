@@ -12,5 +12,12 @@ data "aws_ec2_client_vpn_endpoint" "ec2_client_vpn_endpoint_lookup" {
       values = filter.value.values
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      read = timeouts.value.read
+    }
+  }
 }
 
